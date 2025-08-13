@@ -13,7 +13,6 @@
       width:120vw; height:120vh;
       pointer-events:none; z-index:-1;
     }
-
     /* Contenido centrado (botón + panel) */
     .center{
       position:absolute; top:50%; left:50%;
@@ -21,7 +20,6 @@
       text-align:center; z-index:1;
       width:min(92vw, 900px);
     }
-
     /* Botón */
     .btn{
       font-size:40px; padding:20px;
@@ -31,7 +29,6 @@
       transition:transform .15s ease, background .25s ease;
     }
     .btn:hover{ transform:scale(1.08); background:#fff; }
-
     /* Panel de links (glass) */
     .panel{
       margin-top:22px; padding:22px clamp(16px,4vw,32px);
@@ -43,10 +40,8 @@
       display:none;
     }
     .panel.show{ display:block; opacity:1; transform:translateY(0); }
-
     .panel h2{ margin:0 0 10px; font-weight:700; letter-spacing:.4px; }
     .hr{ height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent); margin:8px 0 14px; }
-
     /* Grid de botones de enlace */
     .links{
       display:grid; gap:10px;
@@ -72,7 +67,7 @@
     <button class="btn" id="showBtn" aria-label="Mostrar enlaces">😴</button>
 
     <section class="panel" id="linksPanel" aria-live="polite">
-      <h2>Mamita, funame o dime intenso pero ya lo hice, pero como jodo no? ✨</h2>
+      <h2>Mamita funame o dime intenso, pero como jodo no? uno te tiene que gustar eh¡✨</h2>
       <div class="hr"></div>
 
       <div class="links">
@@ -84,6 +79,7 @@
         <a class="link" href="https://www.tiktok.com/t/ZT6uXfovq/" target="_blank" rel="noopener">TikTok 6</a>
         <a class="link" href="https://www.tiktok.com/t/ZT6uXjmXv/" target="_blank" rel="noopener">TikTok 7</a>
         <a class="link" href="https://www.tiktok.com/t/ZT6uXDjWw/" target="_blank" rel="noopener">TikTok 8</a>
+        <a class="link" href="https://www.tiktok.com/t/ZT6uXXGLT/" target="_blank" rel="noopener">TikTok 9</a>
       </div>
 
       <div class="hint">Toca cualquier botón para abrirlo en una nueva pestaña.</div>
