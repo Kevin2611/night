@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video con botón + links</title>
+  <style>
+    html, body { margin:0; padding:0; height:100%; overflow:hidden; font-family: ui-sans-serif, system-ui, Arial, sans-serif; }
+    /* Fondo de video (atrás de todo) */
+    #bgPlayer{
+      position:fixed; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      width:120vw; height:120vh;
+      pointer-events:none; z-index:-1;
+    }
+
+    /* Contenido centrado (botón + panel) */
+    .center{
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      text-align:center; z-index:1;
+      width:min(92vw, 900px);
+    }
+
+    /* Botón */
+    .btn{
+      font-size:40px; padding:20px;
+      background:rgba(255,255,255,0.88); color:#111;
+      border:none; border-radius:50%; cursor:pointer;
+      box-shadow:0 10px 25px rgba(0,0,0,.3);
+      transition:transform .15s ease, background .25s ease;
+    }
+    .btn:hover{ transform:scale(1.08); background:#fff; }
+
+    /* Panel de links (glass) */
+    .panel{
+      margin-top:22px; padding:22px clamp(16px,4vw,32px);
+      background:rgba(0,0,0,.55); color:#fff;
+      border:1px solid rgba(255,255,255,.28); border-radius:20px;
+      backdrop-filter: blur(8px);
+      opacity:0; transform:translateY(8px);
+      transition:opacity .6s ease, transform .6s ease;
+      display:none;
+    }
+    .panel.show{ display:block; opacity:1; transform:translateY(0); }
+
+    .panel h2{ margin:0 0 10px; font-weight:700; letter-spacing:.4px; }
+    .hr{ height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent); margin:8px 0 14px; }
+
+    /* Grid de botones de enlace */
+    .links{
+      display:grid; gap:10px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top:8px;
+    }
+    .link{
+      display:block; padding:12px 16px; text-decoration:none; text-align:center;
+      background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.28);
+      border-radius:14px; font-weight:600; transition:transform .08s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .link:hover{ transform:translateY(-2px); box-shadow:0 10px 25px rgba(0,0,0,.35); background:rgba(255,255,255,.18); }
+    .hint{ margin-top:10px; font-size:12px; opacity:.8; }
+  </style>
+</head>
+<body>
+
+  <!-- Video de fondo -->
+  <div id="bgPlayer"></div>
+
+  <!-- Botón y panel -->
+  <div class="center">
+    <button class="btn" id="showBtn" aria-label="Mostrar enlaces">😴</button>
+
+    <section class="panel" id="linksPanel" aria-live="polite">
+      <h2>Mamita, funame o dime intenso pero ya lo hice, pero como jodo no? ✨</h2>
+      <div class="hr"></div>
+
+      <div class="links">
+        <a class="link" href="https://www.tiktok.com/t/ZT6uXY4du/" target="_blank" rel="noopener">TikTok 1</a>
+        <a class="link" href="https://www.tiktok.com/t/ZT6uXP9Vh/" target="_blank" rel="noopener">TikTok 2</a>
+        <a class="link" href="https://www.tiktok.com/t/ZT6uXhcWU/" target="_blank" rel="noopener">TikTok 3</a>
+        <a class="link" href="https://www.tiktok.com/t/ZT6uXjybu/" target="_blank" rel="noopener">TikTok 4</a>
+        <a class="link" href="https://www.tiktok.com/t/ZT6uXMrqW/" target="_blank" rel="noopener">TikTok 5</a>
+        <a class="link" href="https://www.tiktok.com/t/ZT6uXfovq/" target="_blank" rel="noopener">TikTok 6</a>
+        <a class="link" href="https://www.tiktok.com/t/ZT6uXjmXv/" target="_blank" rel="noopener">TikTok 7</a>
+        <a class="link" href="https://www.tiktok.com/t/ZT6uXDjWw/" target="_blank" rel="noopener">TikTok 8</a>
+      </div>
+
+      <div class="hint">Toca cualquier botón para abrirlo en una nueva pestaña.</div>
+    </section>
+  </div>
+
+  <!-- API de YouTube (solo para el fondo) -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    let bgPlayer;
+    function onYouTubeIframeAPIReady(){
+      bgPlayer = new YT.Player('bgPlayer', {
+        videoId: 'EjJZq8_-TN0',
+        playerVars: {
+          autoplay:1, mute:1, controls:0, rel:0,
+          modestbranding:1, playsinline:1, loop:1, playlist:'EjJZq8_-TN0'
+        },
+        events:{ onReady: e => { e.target.mute(); e.target.playVideo(); } }
+      });
+    }
+
+    // Mostrar panel con los links al presionar el botón
+    const btn = document.getElementById('showBtn');
+    const panel = document.getElementById('linksPanel');
+    btn.addEventListener('click', () => {
+      panel.classList.add('show');
+      btn.disabled = true;
+      btn.textContent = '👀';
+    });
+  </script>
+</body>
+</html>
